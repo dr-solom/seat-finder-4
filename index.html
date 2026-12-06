@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5c46">
+<title>دليل الجلوس · تجارة دمياط · الفرقة الرابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261206f">
+</head>
+<body>
+<div class="sheet">
+  <header class="topbar">
+    <div class="brand">
+      <span class="stamp" aria-hidden="true">جلوس</span>
+      <div class="brand-txt">
+        <h1>دليل الجلوس</h1>
+        <p>الفرقة الرابعة · كلية التجارة جامعة دمياط</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="screen-search">
+    <section class="board">
+      <h2>اكتب اسمك، وشوف لجنتك ومقعدك</h2>
+      <p class="board-sub">كل امتحاناتك، المكان، رقم المقعد، وكل اللي قاعدين جنبك.</p>
+      <div class="searchbox">
+        <svg class="ico-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="الاسم أو رقم الجلوس…" aria-label="ابحث بالاسم أو رقم الجلوس">
+        <button id="clear" class="clear" type="button" aria-label="مسح" hidden>&#10005;</button>
+      </div>
+      <p class="board-hint">مش لازم الاسم كامل: اكتب «محمد» أو حتى جزء من الاسم. الهمزات والتاء المربوطة مش بتفرق.</p>
+    </section>
+
+    <section id="results-wrap" class="results-wrap" hidden>
+      <p class="results-count" id="results-count"></p>
+      <ul id="results" class="results"></ul>
+    </section>
+
+    <section id="intro" class="intro">
+      <div class="intro-card">
+        <h3>إزاي تستخدمه</h3>
+        <ol>
+          <li>اكتب اسمك زي ما هو في جدول الجامعة.</li>
+          <li>اختار اسمك من النتائج.</li>
+          <li>هتلاقي جدول بكل امتحاناتك: التاريخ، المادة، اللجنة، المكان، والمقعد.</li>
+          <li>تحت كل امتحان: كل طلاب لجنتك مرتبين بالمقعد، ومقعدك بالأصفر واللي حواليك بالأخضر.</li>
+        </ol>
+        <p class="intro-note" id="intro-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <main id="screen-student" hidden>
+    <div class="stickybar">
+      <button id="back" class="back" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+        <span>بحث تاني</span>
+      </button>
+      <span id="bar-name" class="bar-name"></span>
+    </div>
+
+    <section class="card">
+      <h2 id="st-name" class="st-name"></h2>
+      <p class="st-id">رقم الجلوس <b id="st-num"></b> · <span id="st-track"></span></p>
+      <div class="chips" id="st-chips"></div>
+      <div class="card-actions">
+        <button id="copy" class="ghost-btn" type="button">انسخ أرقامك</button>
+        <span id="copy-msg" class="copy-msg" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="card-title">امتحاناتك</h3>
+      <div class="tbl-wrap">
+        <table class="summary">
+          <thead><tr><th>التاريخ</th><th>المادة</th><th>اللجنة</th><th>المكان</th><th>المقعد</th></tr></thead>
+          <tbody id="summary-body"></tbody>
+        </table>
+      </div>
+      <p class="foot-note">كل امتحان مكتوب جنبه وقته، لأن مواعيد الامتحانات مختلفة من مادة لمادة.</p>
+    </section>
+
+    <section class="card" id="roster-card">
+      <div class="card-head">
+        <h3 class="card-title">لجنتك في كل امتحان</h3>
+        <button id="toggle-all" class="ghost-btn small" type="button">افتح الكل</button>
+      </div>
+      <p class="legend"><span class="key key-mine"></span> مقعدك <span class="key key-near"></span> اللي حواليك (±٢)</p>
+      <div id="exams"></div>
+      <p class="foot-note">«حواليك» هنا معناها المقاعد اللي جنب مقعدك في الرقم (±٢)، مش خريطة فعلية للقاعة.</p>
+    </section>
+
+    <section class="card source-card">
+      <p>المصدر: جدول امتحان الطالب الرسمي (الفرقة الرابعة – الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧).</p>
+    </section>
+  </main>
+
+  <div id="loading" class="loading"><span></span>بنجهّز الجداول…</div>
+</div>
+<script src="app.js?v=20261206f"></script>
+</body>
+</html>
